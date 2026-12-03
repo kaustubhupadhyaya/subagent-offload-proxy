@@ -1,12 +1,64 @@
 {
+  "version": 2,
   "port": 3457,
-  "aliases": {
-    "subagent": "ag/gemini-3-flash"
+  "mode": "route",
+  "authFile": "${OPENCODE_AUTH_FILE:-~/.local/share/opencode/auth.json}",
+  "route": {
+    "routeModels": [
+      "claude-haiku-*",
+      "claude-sonnet-*"
+    ],
+    "neverRoute": [
+      "claude-opus-*",
+      "claude-fable-*"
+    ],
+    "passthroughClasses": [
+      "main",
+      "compaction",
+      "auxiliary"
+    ],
+    "passthroughAgentTypes": [
+      "leader",
+      "claude-worker"
+    ],
+    "pool": [
+      "deepseek-max"
+    ],
+    "passthroughMarkers": [
+      "route-tag: anthropic"
+    ],
+    "helperCallsToGo": true,
+    "lanes": [
+      "dsworker"
+    ]
+  },
+  "models": {
+    "deepseek-max": {
+      "provider": "go",
+      "api": "openai",
+      "id": "deepseek-v4.1-flash",
+      "url": "https://opencode.ai/inference/go/openai/v1/chat/completions",
+      "reasoningEffort": "max",
+      "maxOutputTokens": 64000,
+      "monthlyUsd": 100,
+      "helperReasoningEffort": "low"
+    }
+  },
+  "failover": {
+    "ttfbMs": 90000,
+    "nonStreamMs": 300000,
+    "cooldownMs": {
+      "default": 30000,
+      "quota": 300000,
+      "config": 600000
+    }
+  },
+  "accounting": {
+    "main": true
   },
   "antigravity": {
     "url": "${ANTIGRAVITY_URL:-http://127.0.0.1:8080}"
   },
-  "authFile": "${OPENCODE_AUTH_FILE:-~/.local/share/opencode/auth.json}",
   "providers": {
     "zen": {
       "url": "https://opencode.ai/zen/v1",

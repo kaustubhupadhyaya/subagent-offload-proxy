@@ -3,6 +3,7 @@ router.json
 router.log
 router.log.old
 *.log
+usage*.jsonl
 capture*.json
 *.capture.json
 
